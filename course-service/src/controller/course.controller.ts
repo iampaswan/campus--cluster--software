@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 
 
-import { createCourse, getMyCourses } from "../services/course.service.js";
+import { createCourse, getMyCourses, getAllCourse } from "../services/course.service.js";
 
 export const createCourseController = async (
   req: Request,
@@ -70,3 +70,44 @@ export const getMyCoursesController = async (
     });
   }
 };
+
+
+export const getAllCourses = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const userId = req.headers["x-user-id"] as string;
+
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized",
+      });
+    }
+
+    const page = Math.max(1, Number(req.query.page) || 1);
+    const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 10));
+
+    const result = await getAllCourse(
+      userId,
+      page,
+      limit
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Other courses fetched successfully",
+      data: result.courses,
+      pagination: result.pagination,
+    });
+
+  } catch (error: any) {
+    console.error("Get other courses error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch other courses",
+    });
+  }
+}

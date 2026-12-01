@@ -25,7 +25,7 @@ import { getMe } from "../../configuration/authConfiguration";
 const links = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "Users", path: "/users", icon: Users },
-  { name: "Explore Courses", path: "/explore-courses", icon: CopyIcon },
+  { name: "Explore Courses", path: "/explore-course", icon: CopyIcon },
   { name: "Courses", path: "/my-courses", icon: CopyPlusIcon },
   { name: "Explore Campus", path: "/explore-campus", icon: Building2Icon },
   { name: "Campus", path: "/my-campus", icon: LucideHousePlus },

@@ -108,4 +108,14 @@ export const getMyCourses = () => {
   return apiClient.get<CoursesResponse>(
     "/course/my"
   );
+
+
+};
+
+export const geAllCourses = () => {
+  return apiClient.get<CoursesResponse>(
+    "/course"
+  );
+
+
 };

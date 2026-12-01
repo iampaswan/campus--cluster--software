@@ -9,6 +9,8 @@ import AuthPage from "../components/authentication/authPage";
 import OAuthSuccess from "../components/pages/Oauth";
 import Users from "../pages/auth.pages/users.page";
 
+
+import ExploreCourses from "../pages/course.pages/ExploreCourses";
 import CourseMainPage from "../pages/course.pages/CourseMainPage";
 import CreateCourseForm from "../pages/course.pages/CreateCourseForm";
 import MyCourseDetails from "../pages/course.pages/MyCourseDetails";
@@ -33,12 +35,13 @@ export default function AppRoutes() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/users" element={<Users />} />
 
+          <Route path="/explore-course" element={<ExploreCourses />} />
           <Route path="/my-courses" element={<CourseMainPage />} />
           <Route path="/courses/create" element={<CreateCourseForm />} />
           <Route path="/my-course/:id" element={<MyCourseDetails />} />
 
-          <Route path="/my-campus" element={<MyCampus />} />
           <Route path="/explore-campus" element={<ExploreCampuses />} />
+          <Route path="/my-campus" element={<MyCampus />} />
           <Route path="/campus-management" element={<ManageMyCampus />} />
 
         </Route>

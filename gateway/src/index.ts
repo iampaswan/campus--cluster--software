@@ -55,6 +55,12 @@ app.post('/course/create', authenticateJWT, (req: Request, res: Response, next: 
 app.get('/course/my', authenticateJWT, (req: Request, res: Response, next: NextFunction) => {
   courseServiceProxy(req, res, next)
 })
+app.get('/course', authenticateJWT, (req: Request, res: Response, next: NextFunction) => {
+  courseServiceProxy(req, res, next)
+})
+
+
+
 
 
 const campusServiceProxy = proxy(CAMPUS_SERVICE_URL)

@@ -96,3 +96,35 @@ export const getMyCourses = async (userId: string) => {
     },
   });
 };
+
+
+
+export const getAllCourse = async (
+  userId: string,
+  page: number = 1,
+  limit: number = 10
+) => {
+  const [courses, total] = await courseRepository
+    .createQueryBuilder("course")
+    .where("course.createdBy != :userId", { userId })
+    .andWhere("course.visibility = :visibility", {
+      visibility: CourseVisibility.PUBLIC,
+    })
+    .andWhere("course.status = :status", {
+      status: CourseStatus.PUBLISHED,
+    })
+    .orderBy("course.createdAt", "DESC")
+    .skip((page - 1) * limit)
+    .take(limit)
+    .getManyAndCount();
+
+  return {
+    courses,
+    pagination: {
+      total,
+      page,
+      limit,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
+};

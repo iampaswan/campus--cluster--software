@@ -469,9 +469,9 @@ export default function Dashboard() {
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 
-                {recommended.map((course) => (
+                {recommended.map((course, index) => (
                   <div
-                    key={course.title}
+                    key={`${course.title}-${index}`}
                     className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
                   >
 
