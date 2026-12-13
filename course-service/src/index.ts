@@ -17,6 +17,8 @@ const PORT = process.env.PORT
 
 const app = express();
 
+app.get('/health', (_req, res) => res.status(AppDataSource.isInitialized ? 200 : 503).json({ status: AppDataSource.isInitialized ? 'ok' : 'starting' }));
+
 
 app.use(express.json());
 app.use(cookieParser());
@@ -45,14 +47,17 @@ app.use('/course', courseRouter)
 
 
 // connectDB()
-AppDataSource.initialize()
+AppDataSource.initialize().catch((error) => {
+  console.error('Failed to initialize the database:', error);
+  process.exit(1);
+})
 
 app.get("/", (req: Request, res: Response) => {
   res.send("Course service is running at port 3001")
 })
 
-app.listen(PORT, () => {
-  console.log(`Course service started at port ${PORT}`)
+app.listen(PORT, '0.0.0.0', () => {
+  console.log('Course service started')
 })
 
 

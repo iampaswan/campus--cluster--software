@@ -15,5 +15,6 @@ export const AppDataSource = new DataSource({
     Course,
   ],
 
-  synchronize: true,
+  // Production schema changes must be applied through reviewed migrations.
+  synchronize: process.env.NODE_ENV !== 'production',
 });

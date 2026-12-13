@@ -29,6 +29,7 @@ const links = [
   { name: "Courses", path: "/my-courses", icon: CopyPlusIcon },
   { name: "Explore Campus", path: "/explore-campus", icon: Building2Icon },
   { name: "Campus", path: "/my-campus", icon: LucideHousePlus },
+  
 
 
 

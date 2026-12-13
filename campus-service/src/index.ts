@@ -11,6 +11,7 @@ dotenv.config()
 const PORT = process.env.PORT
 
 const app = express();
+app.get('/health', (_req, res) => res.status(AppDataSource.isInitialized ? 200 : 503).json({ status: AppDataSource.isInitialized ? 'ok' : 'starting' }));
 
 // Middleware
 app.use(express.json());
@@ -21,14 +22,17 @@ app.use(express.json());
 app.use('/campus', campusRouter)
 
 
-AppDataSource.initialize()
+AppDataSource.initialize().catch((error) => {
+  console.error('Failed to initialize the database:', error);
+  process.exit(1);
+})
 
 app.get("/", (req: Request, res: Response) => {
   res.send("campus service is running")
 })
 
-app.listen(PORT, () => {
-  console.log(`campus service started at port ${PORT}`)
+app.listen(PORT, '0.0.0.0', () => {
+  console.log('Campus service started')
 })
 
 

@@ -5,7 +5,7 @@ import router from "./routes/authroutes";
 import passport from 'passport';
 import { AppDataSource } from './configuration/data-source';
 
-const PORT = process.env.PORT
+const PORT = Number(process.env.PORT ?? 3001) 
 
 import "./configuration/passport";
 
@@ -14,6 +14,7 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 app.use(passport.initialize());
+app.get('/health', (_req, res) => res.status(AppDataSource.isInitialized ? 200 : 503).json({ status: AppDataSource.isInitialized ? 'ok' : 'starting' }));
 
 app.use((req, res, next) => {
   const frontendUrl = process.env.FRONTEND_URL;
@@ -43,8 +44,8 @@ const startServer = async () => {
   try {
     await AppDataSource.initialize();
 
-    app.listen(PORT, () => {
-      console.log(`Authentication service started at port ${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log('Authentication service started');
     });
   } catch (error) {
     console.error('Failed to initialize the database:', error);
@@ -53,5 +54,6 @@ const startServer = async () => {
 };
 
 startServer();
+
 
 

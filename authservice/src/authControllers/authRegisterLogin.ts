@@ -214,3 +214,34 @@ export const getMe = async (req: AuthenticatedRequest, res: Response) => {
     });
   }
 };
+
+export const getUsers = async (_req: AuthenticatedRequest, res: Response) => {
+  try {
+    const users = await userRepository.find({
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        profileUrl: true,
+        authProvider: true,
+        createdAt: true,
+      },
+      order: {
+        createdAt: "DESC",
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Users fetched successfully",
+      data: users,
+    });
+  } catch (error) {
+    console.error("Failed to fetch users:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};

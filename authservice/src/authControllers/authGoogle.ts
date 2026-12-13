@@ -6,7 +6,6 @@ const FRONTEND_URL = process.env.FRONTEND_URL;
 
 export const googleCallback = async (req: any, res: Response) => {
 
-  console.log(req.user);
 
   const payload = {
     userId: req.user.id,
@@ -17,8 +16,8 @@ export const googleCallback = async (req: any, res: Response) => {
 
   const frontendUrl =
     `${FRONTEND_URL}/oauth-success` +
-    `?accessToken=${accessToken}` +
-    `&refreshToken=${refreshToken}`;
+    `#accessToken=${encodeURIComponent(accessToken)}` +
+    `&refreshToken=${encodeURIComponent(refreshToken)}`;
 
   return res.redirect(frontendUrl);
 };

@@ -12,7 +12,6 @@ export const authenticateJWT = (req: Request, res: Response, next: NextFunction)
       if (authHeader?.startsWith("Bearer ")) {
          token = authHeader.split(" ")[1];
       }
-      console.log("header", authHeader)
 
       if (!token && typeof req.query.token === "string") {
          token = req.query.token;
@@ -30,12 +29,10 @@ export const authenticateJWT = (req: Request, res: Response, next: NextFunction)
          return res.status(403).json({ message: "Invalid token format" });
       }
 
-      console.log("JWT Payload:", payload);
 
       (req as any).user = {
          id: payload.userId as string,
       };
-      console.log("Authenticated user ID:", payload.userId);
 
       req.headers["x-user-id"] = payload.userId as string;
 

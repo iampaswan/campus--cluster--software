@@ -1,6 +1,6 @@
-
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { BookOpen, Loader2 } from "lucide-react";
 import { geAllCourses } from "../../configuration/courseConfiguration";
 
 interface Course {
@@ -24,12 +24,7 @@ interface CoursesResponse {
   success: boolean;
   message: string;
   data: Course[];
-  pagination?: {
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-  };
+  pagination?: { total: number; page: number; limit: number; totalPages: number };
 }
 
 const ExploreCourses = () => {
@@ -41,16 +36,10 @@ const ExploreCourses = () => {
     try {
       setLoading(true);
       setError("");
-
       const response = await geAllCourses();
-
       const result = response.data as CoursesResponse;
-
-      if (result.success) {
-        setCourses(result.data || []);
-      } else {
-        setError("Unable to fetch courses");
-      }
+      if (result.success) setCourses(result.data || []);
+      else setError("Unable to fetch courses");
     } catch (err) {
       console.error("Explore courses error:", err);
       setError("Something went wrong while fetching courses");
@@ -59,131 +48,76 @@ const ExploreCourses = () => {
     }
   };
 
-  useEffect(() => {
-    fetchCourses();
-  }, []);
+  useEffect(() => { fetchCourses(); }, []);
 
   const formatPrice = (course: Course) => {
     if (!course.isPaid) return "Free";
-
     return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 0,
+      style: "currency", currency: "INR", maximumFractionDigits: 0,
     }).format(course.price);
   };
 
-  if (loading) {
-    return (
-      <div className="explore-state">
-        <div className="explore-spinner" />
-        <p>Loading courses...</p>
-      </div>
-    );
-  }
+  if (loading) return (
+    <div className="flex justify-center py-20">
+      <Loader2 size={28} className="animate-spin text-gray-500" />
+    </div>
+  );
 
-  if (error) {
-    return (
-      <div className="explore-state">
-        <p>{error}</p>
-        <button onClick={fetchCourses}>Try Again</button>
-      </div>
-    );
-  }
+  if (error) return (
+    <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+      {error}<button onClick={fetchCourses} className="ml-3 font-medium underline">Retry</button>
+    </div>
+  );
 
   return (
-    <div className="explore-container">
-
-      {/* Header */}
-      <div className="explore-header">
-        <div>
-          <h1>Explore Courses</h1>
-          <p>
-            Discover new skills and expand your knowledge.
-          </p>
+    <div className="space-y-4">
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-md font-bold text-gray-900 dark:text-white">Explore Courses</h1>
+          <p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">Discover new skills and expand your knowledge.</p>
         </div>
-
-        <span className="course-count">
+        <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-xs text-gray-600 dark:bg-zinc-800 dark:text-zinc-300">
           {courses.length} Courses
         </span>
       </div>
 
-      {/* Course List */}
       {courses.length === 0 ? (
-        <div className="explore-state">
-          <h3>No courses available</h3>
-          <p>Check back later for new courses.</p>
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 bg-white py-20 dark:border-zinc-700 dark:bg-zinc-900">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gray-100 dark:bg-zinc-800">
+            <BookOpen size={26} className="text-gray-500" />
+          </div>
+          <h3 className="text-lg font-medium text-gray-900 dark:text-white">No courses available</h3>
+          <p className="mt-1 text-sm text-gray-500">Check back later for new courses.</p>
         </div>
       ) : (
-        <div className="course-grid">
-
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {courses.map((course) => (
-            <div className="course-card" key={course.id}>
-
-              {/* Thumbnail */}
-              <div className="course-image">
+            <div key={course.id} className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="relative h-24 bg-gray-100 dark:bg-zinc-800">
                 {course.thumbnail || course.banner ? (
-                  <img
-                    src={course.thumbnail || course.banner}
-                    alt={course.title}
-                  />
+                  <img src={course.thumbnail || course.banner} alt={course.title} className="h-full w-full object-cover" />
                 ) : (
-                  <div className="course-image-placeholder">
-                    📚
-                  </div>
+                  <div className="flex h-full items-center justify-center"><BookOpen size={20} className="text-gray-400" /></div>
                 )}
-
-                <span
-                  className={`course-price ${course.isPaid ? "paid" : "free"
-                    }`}
-                >
-                  {formatPrice(course)}
-                </span>
               </div>
-
-              {/* Course Information */}
-              <div className="course-content">
-
-                <div className="course-meta">
-                  <span>{course.level}</span>
-                  <span>{course.language}</span>
+              <div className="p-2.5">
+                <div className="mb-1 flex items-start justify-between gap-1">
+                  <h2 className="line-clamp-2 text-xs font-semibold text-gray-900 dark:text-white">{course.title}</h2>
+                  <span className="shrink-0 rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] capitalize text-gray-600 dark:bg-zinc-800 dark:text-zinc-300">{course.level}</span>
                 </div>
-
-                <h3>{course.title}</h3>
-
-                <p className="course-description">
-                  {course.description ||
-                    "Explore this course and start learning new skills."}
-                </p>
-
-                {/* Course Features */}
-                <div className="course-features">
-                  <span>
-                    {course.certificate
-                      ? "🏆 Certificate"
-                      : "📖 Course"}
-                  </span>
-
-                  <span>
-                    {course.isPaid ? "💳 Paid" : "🆓 Free"}
-                  </span>
+                {course.description && <p className="mb-2 line-clamp-1 text-[11px] text-gray-500 dark:text-zinc-400">{course.description}</p>}
+                <div className="flex items-center justify-between border-t border-gray-100 pt-1.5 dark:border-zinc-800">
+                  <span className="rounded-full bg-gray-100 px-1.5 py-0.5 text-[10px] capitalize text-gray-600 dark:bg-zinc-800 dark:text-zinc-300">{course.language}</span>
+                  <span className="text-xs font-medium text-gray-900 dark:text-white">{formatPrice(course)}</span>
                 </div>
-
-                {/* Footer */}
-                <div className="course-footer">
-                  <Link
-                    to={`/courses/${course.slug}`}
-                    className="course-details-btn"
-                  >
-                    View Details
-                    <span>→</span>
+                <div className="mt-2">
+                  <Link to={`/courses/${course.slug}`} className="text-[11px] font-medium text-blue-600 hover:underline dark:text-blue-400">
+                    View Details <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-
               </div>
             </div>
           ))}
-
         </div>
       )}
     </div>

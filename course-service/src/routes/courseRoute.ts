@@ -8,7 +8,7 @@ const courseRouter = Router()
 
 courseRouter.post('/create', createCourseController)
 courseRouter.get('/my', getMyCoursesController)
-courseRouter.get('/course', getAllCourses)
+courseRouter.get('/', getAllCourses)
 
 
 

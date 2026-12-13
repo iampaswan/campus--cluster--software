@@ -3,7 +3,6 @@ import type { RootState, AppDispatch } from "../../store/store";
 import { logout } from "../../store/authSlice";
 import { useNavigate } from "react-router-dom";
 import { Power, Menu, Bell, ChevronDown, User, CircleHelp, Settings } from "lucide-react";
-import { ThemeToggle } from "../../utils/theme-toggle";
 import { useState } from "react";
 
 
@@ -93,8 +92,6 @@ export default function Header({ sidebarOpen, setSidebarOpen, showMenu = true }:
           </div> */}
 
 
-
-          <ThemeToggle />
 
           <div className="flex gap-1 items-center cursor-pointer hover:text-blue-700 "
             onClick={() => setProfileOpen((prev) => !prev)}

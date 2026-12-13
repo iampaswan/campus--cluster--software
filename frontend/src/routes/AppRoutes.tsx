@@ -19,6 +19,8 @@ import MyCampus from "../pages/campus.pages/MyCampus";
 import ExploreCampuses from "../pages/campus.pages/ExploreCampus";
 import ManageMyCampus from "../pages/campus.pages/MyCampusManagement/ManageMyCampus";
 
+import SettingsMainPage from "../pages/settings/SettingsMainPage";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -43,6 +45,8 @@ export default function AppRoutes() {
           <Route path="/explore-campus" element={<ExploreCampuses />} />
           <Route path="/my-campus" element={<MyCampus />} />
           <Route path="/campus-management" element={<ManageMyCampus />} />
+
+          <Route path="/settings" element={<SettingsMainPage />} />
 
         </Route>
       </Route>

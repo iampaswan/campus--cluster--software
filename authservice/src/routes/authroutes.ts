@@ -1,5 +1,5 @@
 import { Router } from "express"
-import { register, login, refresh, getMe } from "../authControllers/authRegisterLogin"
+import { register, login, refresh, getMe, getUsers } from "../authControllers/authRegisterLogin"
 
 import { googleCallback } from "../authControllers/authGoogle"
 import passport from "passport"
@@ -21,5 +21,6 @@ router.get(
   googleCallback,
 );
 router.get('/me', requireAuth, getMe)
+router.get('/users', requireAuth, getUsers)
 
 export default router

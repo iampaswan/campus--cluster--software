@@ -1,8 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-const PORT = process.env.PORT
-console.log(PORT)
+const PORT = Number(process.env.PORT ?? 9000)
 
 import express, { Request, Response, NextFunction } from 'express'
 import cors from 'cors'
@@ -16,6 +15,7 @@ const CAMPUS_SERVICE_URL = process.env.CAMPUS_SERVICE_URL as string
 
 
 const app = express()
+app.get('/health', (_req, res) => res.status(200).json({ status: 'ok' }))
 app.use(cors({
   origin: FRONTEND_URL,
   credentials: true
@@ -43,6 +43,9 @@ app.get('/auth/google/callback', (req: Request, res: Response, next: NextFunctio
   authServiceProxy(req, res, next)
 })
 app.get('/auth/me', authenticateJWT, (req: Request, res: Response, next: NextFunction) => {
+  authServiceProxy(req, res, next)
+})
+app.get('/auth/users', authenticateJWT, (req: Request, res: Response, next: NextFunction) => {
   authServiceProxy(req, res, next)
 })
 
@@ -77,5 +80,5 @@ app.get('/campus', authenticateJWT, (req: Request, res: Response, next: NextFunc
 
 
 app.listen(PORT, () => {
-  console.log(`API Gateway is running at port ${PORT}`)
+  console.log('API Gateway started')
 })

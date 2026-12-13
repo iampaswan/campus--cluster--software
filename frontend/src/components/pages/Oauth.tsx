@@ -16,10 +16,7 @@ const OAuthSuccess = () => {
 
     const fetchUser = async () => {
 
-      const params =
-        new URLSearchParams(
-          window.location.search
-        );
+      const params = new URLSearchParams(window.location.hash.slice(1));
 
       const accessToken =
         params.get("accessToken");
@@ -36,10 +33,8 @@ const OAuthSuccess = () => {
       );
 
       try {
-        console.log("acces token", accessToken)
 
         const response = await getMe();
-        console.log(response.data);
 
         dispatch(
           login({
