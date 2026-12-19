@@ -9,7 +9,8 @@ Copy `.env.production.example` to `.env.production` on EC2 and replace every pla
 | `VITE_GATEWAY_URL` | Frontend build | Public HTTPS API origin. Vite embeds this in built static files; it must never contain a secret. |
 | `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME` | Services | Local process configuration. Compose sets the host to `postgres`, port to 5432, and database to `campuscluster`. |
 | `AUTH_SERVICE_URL`, `COURSE_SERVICE_URL`, `CAMPUS_SERVICE_URL` | Gateway | Internal Docker DNS URLs. Compose sets these to service names and container ports. |
-| `JWT_PRIVATE_KEY`, `JWT_PUBLIC_KEY` | Auth, Gateway | Shared RS256 signing and verification key pair. Store as a single line with literal `\n` between PEM lines; source code converts these to line breaks. Never expose the private key to the frontend. |
+| `JWT_PRIVATE_KEY` | Auth service only | RS256 signing key. Store as a single line with literal `\n` between PEM lines; source code converts these to line breaks. |
+| `JWT_PUBLIC_KEY` | Auth service and Gateway | RS256 verification key. The Gateway only verifies tokens and does not receive the private signing key. |
 | `JWT_REFRESH_SECRET` | Auth service | Secret used to verify refresh tokens. Generate independently from the signing key. |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_CALLBACK_URL` | Auth service | Google OAuth credentials and exact callback URL. The current app initializes Google OAuth at startup, so these are required. |
 | `PORT` | Each service | Internal listening port; Compose supplies the existing ports 3001, 3002, 3003, and 9000. |

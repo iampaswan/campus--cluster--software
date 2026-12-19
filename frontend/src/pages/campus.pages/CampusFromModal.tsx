@@ -94,7 +94,7 @@ export default function CampusFormModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/50 p-4">
-      <div className="my-auto w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl">
+      <div className="my-auto w-full max-w-xl rounded-2xl bg-white dark:bg-zinc-900 p-6 shadow-2xl">
         <div className="mb-6 flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
@@ -252,3 +252,4 @@ export default function CampusFormModal({
     </div>
   );
 }
+

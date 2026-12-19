@@ -35,7 +35,7 @@ export interface Campus {
   state?: string;
   city?: string;
   address?: string;
-  website?: string;
+  website?: string | null;
   email?: string;
   phone?: string;
   ownerId: string;
@@ -55,7 +55,7 @@ export interface CreateCampusPayload {
   state?: string;
   city?: string;
   address?: string;
-  website?: string;
+  website?: string | null;
   email?: string;
   phone?: string;
 }

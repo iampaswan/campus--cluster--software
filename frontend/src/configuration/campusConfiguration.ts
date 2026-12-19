@@ -11,7 +11,12 @@ import type {
 
 
 export const createCampus = (data: CreateCampusPayload) => {
-  return apiClient.post<{ success: boolean; message: string; data: Campus; }>("/campus", data);
+  const payload = {
+    ...data,
+    website: data.website?.trim() || null,
+  };
+
+  return apiClient.post<{ success: boolean; message: string; data: Campus; }>("/campus", payload);
 };
 
 
@@ -61,11 +66,18 @@ export const updateCampus = (
   id: string,
   data: UpdateCampusPayload
 ) => {
+  const payload = {
+    ...data,
+    ...(data.website !== undefined
+      ? { website: data.website?.trim() || null }
+      : {}),
+  };
+
   return apiClient.patch<{
     success: boolean;
     message: string;
     data: Campus;
-  }>(`/campus/${id}`, data);
+  }>(`/campus/${id}`, payload);
 };
 
 // Archive campus

@@ -145,4 +145,4 @@ git commit -m "Prepare CampusCluster for EC2 deployment"
 git push -u origin YOUR_BRANCH
 ```
 
-This repository currently has dependency and build artifacts tracked in Git, so `.gitignore` cannot remove them from commits by itself. Review the tracked artifact cleanup separately before the initial GitHub push; removing them from the index will stage a large set of deletions. Also review any existing local edits before staging.
+Dependency and build artifacts that were previously tracked have been removed from Git's index and remain on the development machine. Review the large staged cleanup together with the source changes before committing. Also review any existing local edits before staging them.

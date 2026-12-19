@@ -12,7 +12,7 @@ import "dotenv/config";
 import dotenv from 'dotenv'
 dotenv.config()
 
-const PORT = process.env.PORT
+const PORT = Number(process.env.PORT ?? 3002)
 
 
 const app = express();

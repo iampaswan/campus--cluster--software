@@ -8,9 +8,6 @@ import {
   MapPin,
   Pencil,
   Users,
-  Globe,
-  Mail,
-  Phone,
   ShieldCheck,
   GraduationCap,
 } from "lucide-react";

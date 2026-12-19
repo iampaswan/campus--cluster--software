@@ -86,7 +86,7 @@ export default function MyCampuses() {
       {/* Page header */}
       <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h1 className="truncate text-md  font-bold text-gray-900 dark:text-white ">
+          <h1 className="truncate text-md  font-bold text-gray-900 dark:text-zinc-100 dark:text-white ">
             My Campuses
           </h1>
 
@@ -130,23 +130,23 @@ export default function MyCampuses() {
 
       {/* Loading state */}
       {loading && (
-        <div className="py-16 text-center text-gray-500">
+        <div className="py-16 text-center text-gray-500 dark:text-zinc-400">
           Loading your campuses...
         </div>
       )}
 
       {/* Empty state */}
       {!loading && !error && campuses.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-gray-300 px-6 py-16 text-center">
+        <div className="rounded-2xl border border-dashed border-gray-300 dark:border-zinc-600 px-6 py-16 text-center">
           <div className="mb-4 text-5xl" aria-hidden="true">
             🏫
           </div>
 
-          <h2 className="text-xl font-semibold text-gray-900">
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-zinc-100">
             You haven't created a campus yet
           </h2>
 
-          <p className="mx-auto mt-2 max-w-md text-gray-600">
+          <p className="mx-auto mt-2 max-w-md text-gray-600 dark:text-zinc-300">
             Create a campus to organize courses, learning materials,
             instructors, and students in one place.
           </p>
@@ -164,7 +164,7 @@ export default function MyCampuses() {
       {/* Campus cards */}
       {!loading && campuses.length > 0 && (
         <>
-          {/* <p className="mb-5 text-sm text-gray-500">
+          {/* <p className="mb-5 text-sm text-gray-500 dark:text-zinc-400">
             {campuses.length}{" "}
             {campuses.length === 1 ? "campus" : "campuses"}
           </p> */}
@@ -190,3 +190,4 @@ export default function MyCampuses() {
     </div>
   );
 }
+

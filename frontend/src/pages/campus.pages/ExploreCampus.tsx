@@ -100,10 +100,10 @@ export default function ExploreCampuses() {
     <section className="">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="truncate text-md  font-bold text-gray-900 dark:text-white ">
+          <h1 className="truncate text-md  font-bold text-gray-900 dark:text-zinc-100 dark:text-white ">
             Explore Campuses
           </h1>
-          <p className=" text-gray-600 text-xs">
+          <p className=" text-gray-600 dark:text-zinc-300 text-xs">
             Discover schools, colleges, universities, and learning communities.
           </p>
         </div>
@@ -123,20 +123,20 @@ export default function ExploreCampuses() {
             </Button>
           </div>
 
-          {filterOpen && <div className="absolute right-0 z-10 mt-2 grid w-full gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-lg sm:w-80 dark:border-gray-700 dark:bg-gray-900">
-            <label className="grid gap-1 text-sm font-medium text-gray-700 dark:text-gray-200">Campus type
-              <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)} className="rounded-lg border border-gray-300 bg-white px-3 py-2 font-normal dark:border-gray-700 dark:bg-gray-800 dark:text-white">
+          {filterOpen && <div className="absolute right-0 z-10 mt-2 grid w-full gap-4 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 shadow-lg sm:w-80 dark:border-gray-700 dark:bg-gray-900">
+            <label className="grid gap-1 text-sm font-medium text-gray-700 dark:text-zinc-300 dark:text-gray-200">Campus type
+              <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)} className="rounded-lg border border-gray-300 dark:border-zinc-600 bg-white dark:bg-zinc-900 px-3 py-2 font-normal dark:border-gray-700 dark:bg-gray-800 dark:text-white">
                 <option value="">All types</option>{campusTypes.map((type) => <option key={type} value={type}>{type.replaceAll("_", " ")}</option>)}
               </select>
             </label>
-            <label className="grid gap-1 text-sm font-medium text-gray-700 dark:text-gray-200">Country
-              <select value={countryFilter} onChange={(event) => setCountryFilter(event.target.value)} className="rounded-lg border border-gray-300 bg-white px-3 py-2 font-normal dark:border-gray-700 dark:bg-gray-800 dark:text-white">
+            <label className="grid gap-1 text-sm font-medium text-gray-700 dark:text-zinc-300 dark:text-gray-200">Country
+              <select value={countryFilter} onChange={(event) => setCountryFilter(event.target.value)} className="rounded-lg border border-gray-300 dark:border-zinc-600 bg-white dark:bg-zinc-900 px-3 py-2 font-normal dark:border-gray-700 dark:bg-gray-800 dark:text-white">
                 <option value="">All countries</option>{countries.map((country) => <option key={country} value={country}>{country}</option>)}
               </select>
             </label>
-            <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200"><input type="checkbox" checked={verifiedOnly} onChange={(event) => setVerifiedOnly(event.target.checked)} /> Verified campuses only</label>
-            <label className="grid gap-1 text-sm font-medium text-gray-700 dark:text-gray-200">Sort by
-              <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value as "name" | "recent")} className="rounded-lg border border-gray-300 bg-white px-3 py-2 font-normal dark:border-gray-700 dark:bg-gray-800 dark:text-white">
+            <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-zinc-300 dark:text-gray-200"><input type="checkbox" checked={verifiedOnly} onChange={(event) => setVerifiedOnly(event.target.checked)} /> Verified campuses only</label>
+            <label className="grid gap-1 text-sm font-medium text-gray-700 dark:text-zinc-300 dark:text-gray-200">Sort by
+              <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value as "name" | "recent")} className="rounded-lg border border-gray-300 dark:border-zinc-600 bg-white dark:bg-zinc-900 px-3 py-2 font-normal dark:border-gray-700 dark:bg-gray-800 dark:text-white">
                 <option value="name">Name</option><option value="recent">Recently added</option>
               </select>
             </label>
@@ -149,7 +149,7 @@ export default function ExploreCampuses() {
 
 
       {loading && (
-        <p className="py-12 text-center text-gray-500">
+        <p className="py-12 text-center text-gray-500 dark:text-zinc-400">
           Loading campuses...
         </p>
       )}
@@ -168,11 +168,11 @@ export default function ExploreCampuses() {
       )}
 
       {!loading && !error && filteredCampuses.length === 0 && (
-        <div className="rounded-xl border border-dashed border-gray-300 px-6 py-14 text-center">
-          <h2 className="text-lg font-semibold text-gray-800">
+        <div className="rounded-xl border border-dashed border-gray-300 dark:border-zinc-600 px-6 py-14 text-center">
+          <h2 className="text-lg font-semibold text-gray-800 dark:text-zinc-200">
             No campuses found
           </h2>
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-gray-500 dark:text-zinc-400">
             Try a different search, or check back later for more campuses.
           </p>
         </div>
@@ -186,3 +186,4 @@ export default function ExploreCampuses() {
     </section>
   );
 }
+

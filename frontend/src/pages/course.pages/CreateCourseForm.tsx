@@ -99,7 +99,7 @@ const CreateCourseForm = () => {
       <div className=" flex items-center justify-between gap-3 ">
 
 
-        <h1 className="text-md font-bold text-gray-900 dark:text-white ">
+        <h1 className="text-md font-bold text-gray-900 dark:text-zinc-100 dark:text-white ">
           Create Course
         </h1>
 
@@ -142,8 +142,8 @@ const CreateCourseForm = () => {
             space-y-6
             rounded-xl
             border
-            border-gray-200
-            bg-white
+            border-gray-200 dark:border-zinc-700
+            bg-white dark:bg-zinc-900
             p-5
             shadow-sm
             sm:p-6
@@ -152,7 +152,7 @@ const CreateCourseForm = () => {
 
         {/* Basic Information */}
         <div>
-          <h2 className="mb-4 text-base font-semibold text-gray-900">
+          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-zinc-100">
             Basic Information
           </h2>
 
@@ -160,7 +160,7 @@ const CreateCourseForm = () => {
 
             {/* Title */}
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Course Title
               </label>
 
@@ -175,7 +175,7 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
+                    border-gray-300 dark:border-zinc-600
                     px-3
                     py-2.5
                     text-sm
@@ -188,7 +188,7 @@ const CreateCourseForm = () => {
 
             {/* Slug */}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Slug
               </label>
 
@@ -203,7 +203,7 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
+                    border-gray-300 dark:border-zinc-600
                     px-3
                     py-2.5
                     text-sm
@@ -216,7 +216,7 @@ const CreateCourseForm = () => {
 
             {/* Language */}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Language
               </label>
 
@@ -230,7 +230,7 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
+                    border-gray-300 dark:border-zinc-600
                     px-3
                     py-2.5
                     text-sm
@@ -243,7 +243,7 @@ const CreateCourseForm = () => {
 
             {/* Description */}
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Description
               </label>
 
@@ -258,7 +258,7 @@ const CreateCourseForm = () => {
                     resize-none
                     rounded-lg
                     border
-                    border-gray-300
+                    border-gray-300 dark:border-zinc-600
                     px-3
                     py-2.5
                     text-sm
@@ -274,14 +274,14 @@ const CreateCourseForm = () => {
 
         {/* Media */}
         <div>
-          <h2 className="mb-4 text-base font-semibold text-gray-900">
+          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-zinc-100">
             Course Media
           </h2>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Thumbnail URL
               </label>
 
@@ -295,7 +295,7 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
+                    border-gray-300 dark:border-zinc-600
                     px-3
                     py-2.5
                     text-sm
@@ -307,7 +307,7 @@ const CreateCourseForm = () => {
 
 
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Banner URL
               </label>
 
@@ -321,7 +321,7 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
+                    border-gray-300 dark:border-zinc-600
                     px-3
                     py-2.5
                     text-sm
@@ -337,7 +337,7 @@ const CreateCourseForm = () => {
 
         {/* Course Settings */}
         <div>
-          <h2 className="mb-4 text-base font-semibold text-gray-900">
+          <h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-zinc-100">
             Course Settings
           </h2>
 
@@ -345,7 +345,7 @@ const CreateCourseForm = () => {
 
             {/* Visibility */}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Visibility
               </label>
 
@@ -357,8 +357,8 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
-                    bg-white
+                    border-gray-300 dark:border-zinc-600
+                    bg-white dark:bg-zinc-900
                     px-3
                     py-2.5
                     text-sm
@@ -378,7 +378,7 @@ const CreateCourseForm = () => {
 
             {/* Status */}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Status
               </label>
 
@@ -390,8 +390,8 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
-                    bg-white
+                    border-gray-300 dark:border-zinc-600
+                    bg-white dark:bg-zinc-900
                     px-3
                     py-2.5
                     text-sm
@@ -411,7 +411,7 @@ const CreateCourseForm = () => {
 
             {/* Level */}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Level
               </label>
 
@@ -423,8 +423,8 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
-                    bg-white
+                    border-gray-300 dark:border-zinc-600
+                    bg-white dark:bg-zinc-900
                     px-3
                     py-2.5
                     text-sm
@@ -448,7 +448,7 @@ const CreateCourseForm = () => {
 
             {/* Price */}
             <div>
-              <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              <label className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-zinc-300">
                 Price
               </label>
 
@@ -462,7 +462,7 @@ const CreateCourseForm = () => {
                     w-full
                     rounded-lg
                     border
-                    border-gray-300
+                    border-gray-300 dark:border-zinc-600
                     px-3
                     py-2.5
                     text-sm
@@ -492,7 +492,7 @@ const CreateCourseForm = () => {
               className="h-4 w-4"
             />
 
-            <span className="text-sm text-gray-700">
+            <span className="text-sm text-gray-700 dark:text-zinc-300">
               This is a paid course
             </span>
           </label>
@@ -511,7 +511,7 @@ const CreateCourseForm = () => {
               className="h-4 w-4"
             />
 
-            <span className="text-sm text-gray-700">
+            <span className="text-sm text-gray-700 dark:text-zinc-300">
               Provide certificate after completion
             </span>
           </label>
@@ -525,7 +525,7 @@ const CreateCourseForm = () => {
             flex-col-reverse
             gap-3
             border-t
-            border-gray-100
+            border-gray-100 dark:border-zinc-800
             pt-5
             sm:flex-row
             sm:justify-end
@@ -572,3 +572,4 @@ const CreateCourseForm = () => {
 };
 
 export default CreateCourseForm;
+

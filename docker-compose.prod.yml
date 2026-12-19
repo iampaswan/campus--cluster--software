@@ -14,7 +14,9 @@ services:
       timeout: 5s
       retries: 10
       start_period: 20s
-    networks: [campus-network]
+    networks: [data-network]
+    security_opt:
+      - no-new-privileges:true
 
   authservice:
     build: ./authservice
@@ -43,7 +45,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
-    networks: [campus-network]
+    networks: [data-network]
+    security_opt:
+      - no-new-privileges:true
 
   course-service:
     build: ./course-service
@@ -66,7 +70,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
-    networks: [campus-network]
+    networks: [data-network]
+    security_opt:
+      - no-new-privileges:true
 
   campus-service:
     build: ./campus-service
@@ -88,7 +94,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
-    networks: [campus-network]
+    networks: [data-network]
+    security_opt:
+      - no-new-privileges:true
 
   gateway:
     build: ./gateway
@@ -100,7 +108,6 @@ services:
       AUTH_SERVICE_URL: http://authservice:3001
       COURSE_SERVICE_URL: http://course-service:3002
       CAMPUS_SERVICE_URL: http://campus-service:3003
-      JWT_PRIVATE_KEY: ${JWT_PRIVATE_KEY:?Set JWT_PRIVATE_KEY}
       JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:?Set JWT_PUBLIC_KEY}
     depends_on:
       authservice:
@@ -115,7 +122,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-    networks: [campus-network]
+    networks: [data-network, edge-network]
+    security_opt:
+      - no-new-privileges:true
 
   frontend:
     build:
@@ -129,7 +138,9 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
-    networks: [campus-network]
+    networks: [edge-network]
+    security_opt:
+      - no-new-privileges:true
 
   nginx:
     image: nginx:1.27-alpine
@@ -146,11 +157,16 @@ services:
         condition: service_healthy
       gateway:
         condition: service_healthy
-    networks: [campus-network]
+    networks: [edge-network]
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   postgres-data:
 
 networks:
-  campus-network:
+  data-network:
+    driver: bridge
+    internal: true
+  edge-network:
     driver: bridge

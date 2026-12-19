@@ -45,7 +45,7 @@ const CourseMainPage = () => {
       <div className="mb-6 flex items-center justify-between gap-4">
 
         <div className="min-w-0">
-          <h1 className="truncate text-md  font-bold text-gray-900 dark:text-white ">
+          <h1 className="truncate text-md  font-bold text-gray-900 dark:text-zinc-100 dark:text-white ">
             My Courses
           </h1>
 
@@ -57,11 +57,11 @@ const CourseMainPage = () => {
             <div className="relative group">
               <Search
                 size={15}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-zinc-500 transition-colors duration-200 group-focus-within:text-blue-500"
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-zinc-500 dark:text-zinc-500 transition-colors duration-200 group-focus-within:text-blue-500"
               />
               <input
                 placeholder="Search Course..."
-                className="w-full border border-gray-200 dark:border-zinc-800 rounded-full pl-11 pr-4 py-0.5 bg-gray-50/50 dark:bg-zinc-900/50 text-sm placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all shadow-sm"
+                className="w-full border border-gray-200 dark:border-zinc-700 dark:border-zinc-800 rounded-full pl-11 pr-4 py-0.5 bg-gray-50/50 dark:bg-zinc-900/50 text-sm placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all shadow-sm"
               />
 
             </div>
@@ -96,7 +96,7 @@ const CourseMainPage = () => {
         <div className="flex justify-center py-20">
           <Loader2
             size={28}
-            className="animate-spin text-gray-500"
+            className="animate-spin text-gray-500 dark:text-zinc-400"
           />
         </div>
       )}
@@ -137,8 +137,8 @@ const CourseMainPage = () => {
             rounded-xl
             border
             border-dashed
-            border-gray-300
-            bg-white
+            border-gray-300 dark:border-zinc-600
+            bg-white dark:bg-zinc-900
             py-20
           ">
 
@@ -150,19 +150,19 @@ const CourseMainPage = () => {
               items-center
               justify-center
               rounded-full
-              bg-gray-100
+              bg-gray-100 dark:bg-zinc-800
             ">
               <BookOpen
                 size={26}
-                className="text-gray-500"
+                className="text-gray-500 dark:text-zinc-400"
               />
             </div>
 
-            <h2 className="text-lg font-medium text-gray-900">
+            <h2 className="text-lg font-medium text-gray-900 dark:text-zinc-100">
               No courses yet
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">
               Create your first course to get started.
             </p>
 
@@ -213,8 +213,8 @@ const CourseMainPage = () => {
         overflow-hidden
         rounded-lg
         border
-        border-gray-200
-        bg-white
+        border-gray-200 dark:border-zinc-700
+        bg-white dark:bg-zinc-900
         shadow-sm
         transition
         hover:-translate-y-0.5
@@ -223,7 +223,7 @@ const CourseMainPage = () => {
               >
 
                 {/* Thumbnail */}
-                <div className="h-24 bg-gray-100">
+                <div className="h-24 bg-gray-100 dark:bg-zinc-800">
 
                   {course.thumbnail ? (
                     <img
@@ -244,7 +244,7 @@ const CourseMainPage = () => {
           ">
                       <BookOpen
                         size={20}
-                        className="text-gray-400"
+                        className="text-gray-400 dark:text-zinc-500"
                       />
                     </div>
                   )}
@@ -267,7 +267,7 @@ const CourseMainPage = () => {
             line-clamp-2
             text-xs
             font-semibold
-            text-gray-900
+            text-gray-900 dark:text-zinc-100
           ">
                       {course.title}
                     </h2>
@@ -275,12 +275,12 @@ const CourseMainPage = () => {
                     <span className="
             shrink-0
             rounded-full
-            bg-gray-100
+            bg-gray-100 dark:bg-zinc-800
             px-1.5
             py-0.5
             text-[10px]
             capitalize
-            text-gray-600
+            text-gray-600 dark:text-zinc-300
           ">
                       {course.level}
                     </span>
@@ -293,7 +293,7 @@ const CourseMainPage = () => {
             mb-2
             line-clamp-1
             text-[11px]
-            text-gray-500
+            text-gray-500 dark:text-zinc-400
           ">
                       {course.description}
                     </p>
@@ -306,18 +306,18 @@ const CourseMainPage = () => {
           items-center
           justify-between
           border-t
-          border-gray-100
+          border-gray-100 dark:border-zinc-800
           pt-1.5
         ">
 
                     <span className="
             rounded-full
-            bg-gray-100
+            bg-gray-100 dark:bg-zinc-800
             px-1.5
             py-0.5
             text-[10px]
             capitalize
-            text-gray-600
+            text-gray-600 dark:text-zinc-300
           ">
                       {course.status}
                     </span>
@@ -325,7 +325,7 @@ const CourseMainPage = () => {
                     <span className="
             text-xs
             font-medium
-            text-gray-900
+            text-gray-900 dark:text-zinc-100
           ">
                       {course.isPaid
                         ? `₹${course.price}`
@@ -347,4 +347,5 @@ const CourseMainPage = () => {
 };
 
 export default CourseMainPage;
+
 

@@ -77,6 +77,9 @@ app.get('/campus/my', authenticateJWT, (req: Request, res: Response, next: NextF
 app.get('/campus', authenticateJWT, (req: Request, res: Response, next: NextFunction) => {
   campusServiceProxy(req, res, next)
 })
+app.patch('/campus/:id', authenticateJWT, (req: Request, res: Response, next: NextFunction) => {
+  campusServiceProxy(req, res, next)
+})
 
 
 app.listen(PORT, () => {

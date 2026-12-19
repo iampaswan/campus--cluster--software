@@ -8,7 +8,7 @@ import "dotenv/config";
 import dotenv from 'dotenv'
 dotenv.config()
 
-const PORT = process.env.PORT
+const PORT = Number(process.env.PORT ?? 3003)
 
 const app = express();
 app.get('/health', (_req, res) => res.status(AppDataSource.isInitialized ? 200 : 503).json({ status: AppDataSource.isInitialized ? 'ok' : 'starting' }));
